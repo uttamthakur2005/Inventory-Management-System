@@ -11,7 +11,7 @@ app.disable('x-powered-by');
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL ||'http://localhost:5173',
+    origin: https://inventory-management-system-frontend-4qrp.onrender.com ||'http://localhost:5173',
     credentials: false
   })
 );
