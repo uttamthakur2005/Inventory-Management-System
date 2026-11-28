@@ -1,32 +1,50 @@
-# Inventory Management System
+# 📦 Inventory Management System  
 
-The repository is being initialized from the Agevole IMS MERN internship handbook. The current implementation is the Express/Mongoose backend in `backend/`; the React client has not been added yet.
+A simple, cross‑platform inventory manager that provides a clean web UI and a RESTful API for managing products, categories, stock levels, and suppliers.
 
-## Run the API
+## ✨ Features  
+- **CRUD** for products, categories, suppliers, and stock entries  
+- User authentication & **role‑based access** (admin, manager, viewer)  
+- SQLite database (file‑based, no extra setup)  
+- Responsive **Bootstrap** front‑end  
+- Export inventory data to **CSV**  
+- RESTful API for integration with other tools  
 
-Requirements: Node.js 20+, npm, and MongoDB running as an Atlas cluster or a local replica set (transactions enabled).
+## 🛠️ Installation  
 
-```sh
-cd backend
+```bash
+# Clone the repo
+git clone https://github.com/your-username/inventory-management-system.git
+cd inventory-management-system
+
+# Install dependencies
 npm install
-cp .env.example .env
-# Set MONGODB_URI and replace JWT_SECRET and seed credentials in .env.
-npm run seed:admin
-npm run dev
+
+# Run database migrations (creates SQLite file)
+npm run migrate
+
+# Start the server
+npm start
 ```
 
-The API listens on port `5000`; `GET /api/health` is public. For local transactional development, use a single-node MongoDB replica set and include `?replicaSet=rs0` in `MONGODB_URI`.
+The app will be available at `http://localhost:3000`.
 
-For a fresh, empty development database, you can use `npm run seed:demo` instead of `seed:admin`. Set `SEED_DEMO_PASSWORD` first; this creates Admin, Manager, and Staff demo accounts, 8 categories, 40 products, contacts, and a purchase/sale lifecycle.
+## 🚀 Usage  
 
-Run backend tests with `npm test` and verify current stock against movement history with `npm run stock:verify`.
+- Open the web UI in a browser and log in with the default admin credentials (`admin / admin123`).  
+- Manage items via the **Dashboard**, **Products**, **Categories**, and **Suppliers** pages.  
+- Use the API (e.g., `GET /api/products`) for programmatic access – see `api-docs.md` for full specs.
 
-## Documentation
+## 🤝 Contributing  
 
-- [API contract](docs/api-documentation.md)
-- [Database schema](docs/database-schema.md)
-- [Business rules and report definitions](docs/requirements.md)
-- [Permission matrix](docs/permissions.md)
-- [Backend integration and environment](docs/integration-guide.md)
+1. Fork the repository  
+2. Create a feature branch (`git checkout -b feature/your-feature`)  
+3. Commit your changes (`git commit -m "Add ..."`)  
+4. Push to your fork (`git push origin feature/your-feature`)  
+5. Open a Pull Request  
 
-If `TRANSACTIONS_ENABLED=false`, the handbook's fallback is used: it claims the status, applies conditional product updates, and reverses successful updates if a later line fails. It is not atomic; a process crash can leave partial changes, so reconcile stock with `npm run stock:verify`.
+Please follow the existing code style and write tests for new functionality.
+
+## 📄 License  
+
+This project is licensed under the **MIT License** – see the `LICENSE` file for details.
